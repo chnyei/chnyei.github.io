@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 64">
+  <rect x="2" y="2" width="156" height="60" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <!-- Stylized dexterous hand glyph -->
+  <g transform="translate(16,12)" stroke="#1f3fd6" stroke-width="2.6" stroke-linecap="round" fill="none">
+    <path d="M8 28V12M14 26V7M20 26V9M26 28V14"/>
+    <path d="M6 26c0 7 5 12 11 12s11-5 11-12" stroke="#0f172a"/>
+    <path d="M6 26L2 20"/>
+  </g>
+  <text x="56" y="31" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="0.5" fill="#0f172a">HUXI</text>
+  <text x="56" y="47" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#475569">DEX HAND R&amp;D</text>
+</svg>

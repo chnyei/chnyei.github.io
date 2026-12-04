@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1f3fd6"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="800" rx="20" fill="#ffffff"/>
+  <rect x="24" y="24" width="1232" height="752" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <text x="64" y="78" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#1f3fd6">GEOMETRIC FORMULATION · LINKERHAND L20</text>
+  <text x="64" y="114" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#0f172a">Space Screw Frames, Capsule Collision Clearance &amp; Rolling Contact</text>
+
+  <!-- Left panel: 20-DoF Kinematic Tree & Capsule Clearance -->
+  <rect x="64" y="150" width="560" height="586" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+  <text x="96" y="192" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="800" fill="#0f172a">A · 5-Finger 20-DoF Kinematic Chains &amp; Capsules</text>
+  <text x="96" y="218" font-family="Inter, Arial, sans-serif" font-size="13.5" fill="#64748b">Palm base frame {S} with 4-DoF chains per finger and minimum link distance d_ab(q)</text>
+
+  <!-- Stylized Palm + 5 Fingers -->
+  <g transform="translate(110, 250)">
+    <!-- Palm -->
+    <rect x="110" y="280" width="220" height="130" rx="28" fill="#e2e8f0" stroke="#475569" stroke-width="2.5"/>
+    <!-- Base coordinate frame {S} -->
+    <line x1="220" y1="365" x2="270" y2="365" stroke="#dc2626" stroke-width="3" marker-end="url(#arrRed)"/>
+    <line x1="220" y1="365" x2="220" y2="315" stroke="#059669" stroke-width="3" marker-end="url(#arrGreen)"/>
+    <circle cx="220" cy="365" r="5" fill="#1f3fd6"/>
+    <text x="195" y="388" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#0f172a">{S}</text>
+
+    <!-- Thumb (4 DoF) -->
+    <g stroke="#0f172a" stroke-width="16" stroke-linecap="round" opacity="0.16">
+      <line x1="115" y1="330" x2="62" y2="265"/>
+      <line x1="62" y1="265" x2="48" y2="195"/>
+      <line x1="48" y1="195" x2="72" y2="140"/>
+    </g>
+    <path d="M115 330 L62 265 L48 195 L72 140" fill="none" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="115" cy="330" r="6" fill="#1f3fd6"/><circle cx="62" cy="265" r="6" fill="#1f3fd6"/><circle cx="48" cy="195" r="6" fill="#1f3fd6"/>
+    <circle cx="72" cy="140" r="8" fill="#059669"/>
+
+    <!-- Index (4 DoF) -->
+    <g stroke="#2563eb" stroke-width="18" stroke-linecap="round" opacity="0.18">
+      <line x1="138" y1="280" x2="128" y2="195"/>
+      <line x1="128" y1="195" x2="132" y2="120"/>
+      <line x1="132" y1="120" x2="142" y2="66"/>
+    </g>
+    <path d="M138 280 L128 195 L132 120 L142 66" fill="none" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="138" cy="280" r="6" fill="#1f3fd6"/><circle cx="128" cy="195" r="6" fill="#1f3fd6"/><circle cx="132" cy="120" r="6" fill="#1f3fd6"/>
+    <circle cx="142" cy="66" r="8" fill="#059669"/>
+
+    <!-- Middle (4 DoF) -->
+    <g stroke="#2563eb" stroke-width="18" stroke-linecap="round" opacity="0.18">
+      <line x1="194" y1="276" x2="194" y2="185"/>
+      <line x1="194" y1="185" x2="196" y2="105"/>
+      <line x1="196" y1="105" x2="198" y2="48"/>
+    </g>
+    <path d="M194 276 L194 185 L196 105 L198 48" fill="none" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="194" cy="276" r="6" fill="#1f3fd6"/><circle cx="194" cy="185" r="6" fill="#1f3fd6"/><circle cx="196" cy="105" r="6" fill="#1f3fd6"/>
+    <circle cx="198" cy="48" r="8" fill="#059669"/>
+
+    <!-- Ring (4 DoF) -->
+    <g stroke="#0f172a" stroke-width="18" stroke-linecap="round" opacity="0.14">
+      <line x1="252" y1="278" x2="258" y2="192"/>
+      <line x1="258" y1="192" x2="262" y2="118"/>
+      <line x1="262" y1="118" x2="260" y2="64"/>
+    </g>
+    <path d="M252 278 L258 192 L262 118 L260 64" fill="none" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="252" cy="278" r="6" fill="#1f3fd6"/><circle cx="258" cy="192" r="6" fill="#1f3fd6"/><circle cx="262" cy="118" r="6" fill="#1f3fd6"/>
+    <circle cx="260" cy="64" r="8" fill="#059669"/>
+
+    <!-- Pinky (4 DoF) -->
+    <g stroke="#0f172a" stroke-width="16" stroke-linecap="round" opacity="0.14">
+      <line x1="308" y1="286" x2="322" y2="212"/>
+      <line x1="322" y1="212" x2="330" y2="148"/>
+      <line x1="330" y1="148" x2="328" y2="98"/>
+    </g>
+    <path d="M308 286 L322 212 L330 148 L328 98" fill="none" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="308" cy="286" r="6" fill="#1f3fd6"/><circle cx="322" cy="212" r="6" fill="#1f3fd6"/><circle cx="330" cy="148" r="6" fill="#1f3fd6"/>
+    <circle cx="328" cy="98" r="8" fill="#059669"/>
+
+    <!-- Capsule clearance indicator between Index and Middle -->
+    <line x1="141" y1="150" x2="185" y2="150" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4 3"/>
+    <rect x="120" y="132" width="88" height="24" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="164" y="148" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#dc2626">d_ij &gt;= d_min</text>
+  </g>
+
+  <!-- Right panel: Rolling Contact Kinematics -->
+  <rect x="656" y="150" width="560" height="586" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+  <text x="688" y="192" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="800" fill="#0f172a">B · Fingertip Rolling &amp; Grasp-Matrix Coupling</text>
+  <text x="688" y="218" font-family="Inter, Arial, sans-serif" font-size="13.5" fill="#64748b">Relating fingertip linear/angular twist to object SE(3) motion without slip</text>
+
+  <!-- Zoomed Rolling Diagram -->
+  <g transform="translate(696, 250)">
+    <rect width="480" height="260" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+    <!-- Object surface -->
+    <path d="M 60 190 Q 240 135 420 190 L 420 245 L 60 245 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="240" y="226" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">Manipulated Object Body {O}</text>
+
+    <!-- Hemispherical fingertip -->
+    <circle cx="240" cy="112" r="50" fill="#ecfdf5" stroke="#059669" stroke-width="3"/>
+    <text x="240" y="96" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#065f46">Fingertip i</text>
+    <text x="240" y="116" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" fill="#047857">radius r_f</text>
+
+    <!-- Contact point C_i -->
+    <circle cx="240" cy="162" r="6" fill="#dc2626"/>
+    <text x="254" y="156" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#dc2626">C_i</text>
+
+    <!-- Tangent & Normal vectors -->
+    <line x1="240" y1="162" x2="240" y2="108" stroke="#059669" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+    <text x="218" y="136" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#059669">n_i</text>
+    <line x1="240" y1="162" x2="318" y2="162" stroke="#1f3fd6" stroke-width="2.5" marker-end="url(#arr)"/>
+    <text x="326" y="166" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#1f3fd6">v_roll = omega_rel x r_f</text>
+  </g>
+
+  <!-- Mathematical Equations Summary -->
+  <g transform="translate(696, 534)" font-family="Inter, Arial, sans-serif">
+    <rect width="480" height="172" rx="12" fill="#0f172a"/>
+    <text x="24" y="34" font-size="12.5" font-weight="700" letter-spacing="1.4" fill="#93c5fd">REFORMULATED SLSQP CONSTRAINTS</text>
+    <text x="24" y="66" font-family="Consolas, monospace" font-size="14" fill="#f8fafc">1. Pure Rolling:  v_c,finger(q, dq) - v_c,obj(X, dX) = 0</text>
+    <text x="24" y="96" font-family="Consolas, monospace" font-size="14" fill="#f8fafc">2. Contact Arc:   ds_obj = r_f * (omega_rel x n_i) dt</text>
+    <text x="24" y="126" font-family="Consolas, monospace" font-size="14" fill="#f8fafc">3. Self-Collide:  min_{a!=b} dist(Caps_a(q), Caps_b(q)) &gt;= eps</text>
+    <text x="24" y="154" font-size="12.5" fill="#94a3b8">Solved sequentially over horizon waypoints with analytical Jacobians</text>
+  </g>
+</svg>

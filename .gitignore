@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+
+# test output
+test-results/
+playwright-report/
+blob-report/
+
+# private documents (never publish phone numbers)
+*.pdf
+
+# environment / OS / editor
+.env
+.env.*
+.DS_Store
+*.log
+docs/illustrations/**/fr3.xml
+docs/illustrations/**/assets/
+docs/illustrations/**/raw.mp4

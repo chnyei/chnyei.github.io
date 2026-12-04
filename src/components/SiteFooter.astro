@@ -1,0 +1,18 @@
+---
+import { footer, person } from '@/data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer theme-dark">
+  <div class="container site-footer__inner">
+    <p>
+      © {year} {person.name}. {footer.text}
+    </p>
+    <nav aria-label="Contact">
+      {footer.links.map((link) => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+    </nav>
+  </div>
+</footer>

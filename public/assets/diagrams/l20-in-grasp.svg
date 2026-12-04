@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800">
+  <defs>
+    <linearGradient id="cardBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="cardSlate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="cardGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#d1fae5"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1f3fd6"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="800" rx="20" fill="#ffffff"/>
+  <rect x="24" y="24" width="1232" height="752" rx="16" fill="#fafafa" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="64" y="78" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#1f3fd6">IN-GRASP DEXTEROUS MANIPULATION · KINEMATIC TRAJECTORY OPTIMIZATION</text>
+  <text x="64" y="114" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#0f172a">LEAP Hand → 20-DoF LinkerHand L20 Port &amp; Constrained SLSQP Pipeline</text>
+
+  <!-- Stage 1: Kinematic Port & Screw Jacobians -->
+  <g transform="translate(64, 156)">
+    <rect width="352" height="430" rx="16" fill="url(#cardBlue)" stroke="#93c5fd" stroke-width="2"/>
+    <rect x="20" y="20" width="34" height="34" rx="8" fill="#1f3fd6"/>
+    <text x="37" y="43" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#ffffff">1</text>
+    <text x="68" y="44" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800" fill="#0f172a">Kinematic Modeling</text>
+
+    <rect x="22" y="74" width="308" height="96" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+    <text x="38" y="102" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e3a8a">Morphology Migration</text>
+    <text x="38" y="126" font-family="Inter, Arial, sans-serif" font-size="13.5" fill="#334155">• Source: 4-finger 16-DoF LEAP Hand</text>
+    <text x="38" y="149" font-family="Inter, Arial, sans-serif" font-size="13.5" fill="#334155">• Target: 5-finger 20-DoF LinkerHand L20</text>
+
+    <rect x="22" y="186" width="308" height="114" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+    <text x="38" y="214" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e3a8a">Space Jacobians (PoE / Screw Theory)</text>
+    <text x="38" y="242" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#0f172a">T_sb(q) = exp([S_1]q_1)...exp([S_n]q_n)M</text>
+    <text x="38" y="268" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#1f3fd6">J_s(q) = [ S_1, Ad_T1(S_2), ... ]</text>
+    <text x="38" y="289" font-family="Inter, Arial, sans-serif" font-size="12.5" fill="#475569">Analytical per-finger tip &amp; link Jacobians</text>
+
+    <rect x="22" y="316" width="308" height="92" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+    <text x="38" y="344" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1e3a8a">Object Reference Waypoints</text>
+    <text x="38" y="368" font-family="Inter, Arial, sans-serif" font-size="13.5" fill="#334155">Desired SE(3) in-grasp pose sequence</text>
+    <text x="38" y="390" font-family="Consolas, monospace" font-size="13.5" fill="#0f172a">X_obj(t_k) in SE(3), k = 0...N</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="418" y1="371" x2="458" y2="371" stroke="#1f3fd6" stroke-width="3" marker-end="url(#arrowBlue)"/>
+
+  <!-- Stage 2: Constrained SLSQP Trajectory Optimization -->
+  <g transform="translate(464, 156)">
+    <rect width="392" height="430" rx="16" fill="url(#cardSlate)" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="20" y="20" width="34" height="34" rx="8" fill="#0f172a"/>
+    <text x="37" y="43" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#ffffff">2</text>
+    <text x="68" y="44" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800" fill="#0f172a">SLSQP Trajectory Optimizer</text>
+
+    <rect x="22" y="74" width="348" height="84" rx="10" fill="#0f172a"/>
+    <text x="38" y="101" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#93c5fd">OBJECTIVE FUNCTION</text>
+    <text x="38" y="128" font-family="Consolas, monospace" font-size="14.5" font-weight="700" fill="#f8fafc">min_q  ||pose_err||_W^2 + ||q - q_prev||_R^2</text>
+    <text x="38" y="147" font-family="Inter, Arial, sans-serif" font-size="12" fill="#cbd5e1">Smooth joint increments + pose tracking</text>
+
+    <!-- Three Constraints -->
+    <rect x="22" y="174" width="348" height="72" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="44" cy="210" r="10" fill="#dbeafe"/>
+    <text x="44" y="214" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#1d4ed8">C1</text>
+    <text x="64" y="203" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Fingertip Rolling Kinematics</text>
+    <text x="64" y="226" font-family="Consolas, monospace" font-size="13" fill="#334155">J_tip,i(q) dq = G_i(X_obj) V_obj  (no-slip)</text>
+
+    <rect x="22" y="258" width="348" height="72" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="44" cy="294" r="10" fill="#fee2e2"/>
+    <text x="44" y="298" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#b91c1c">C2</text>
+    <text x="64" y="287" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Inter-Finger Collision Avoidance</text>
+    <text x="64" y="310" font-family="Consolas, monospace" font-size="13" fill="#334155">d_capsule(link_a, link_b) &gt;= d_margin</text>
+
+    <rect x="22" y="342" width="348" height="68" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="44" cy="376" r="10" fill="#fef3c7"/>
+    <text x="44" y="380" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" fill="#b45309">C3</text>
+    <text x="64" y="369" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">20-DoF Joint &amp; Step Bounds</text>
+    <text x="64" y="392" font-family="Consolas, monospace" font-size="13" fill="#334155">q_min &lt;= q_k &lt;= q_max,  |dq_k| &lt;= dq_max</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="858" y1="371" x2="898" y2="371" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3: MuJoCo Physics Validation -->
+  <g transform="translate(904, 156)">
+    <rect width="312" height="430" rx="16" fill="url(#cardGreen)" stroke="#6ee7b7" stroke-width="2"/>
+    <rect x="20" y="20" width="34" height="34" rx="8" fill="#059669"/>
+    <text x="37" y="43" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#ffffff">3</text>
+    <text x="68" y="44" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800" fill="#0f172a">MuJoCo Validation</text>
+
+    <!-- Stylized 5-finger grasp visual -->
+    <g transform="translate(36, 76)">
+      <rect width="240" height="170" rx="12" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
+      <!-- Object cube rotated -->
+      <rect x="86" y="48" width="68" height="68" rx="10" transform="rotate(14 120 82)" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+      <!-- Rotation arc -->
+      <path d="M 98 82 A 24 24 0 1 1 138 98" fill="none" stroke="#1f3fd6" stroke-width="2.5" stroke-dasharray="4 3" marker-end="url(#arrowBlue)"/>
+      <!-- Five fingertip contact points -->
+      <circle cx="76" cy="88" r="7" fill="#059669"/>
+      <circle cx="94" cy="46" r="7" fill="#059669"/>
+      <circle cx="126" cy="42" r="7" fill="#059669"/>
+      <circle cx="156" cy="58" r="7" fill="#059669"/>
+      <circle cx="154" cy="102" r="7" fill="#059669"/>
+      <!-- Finger links -->
+      <path d="M36 138 L56 110 L76 88" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+      <path d="M74 150 L82 104 L94 46" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+      <path d="M120 152 L124 102 L126 42" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+      <path d="M164 150 L162 106 L156 58" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+      <path d="M202 142 L182 122 L154 102" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+      <text x="120" y="164" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#475569">5-Finger Coordinated Rolling</text>
+    </g>
+
+    <rect x="22" y="264" width="268" height="144" rx="10" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
+    <text x="38" y="292" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#065f46">Closed-Loop Physics Checks</text>
+    <text x="38" y="318" font-family="Inter, Arial, sans-serif" font-size="13.5" fill="#334155">• Contact stability under friction</text>
+    <text x="38" y="342" font-family="Inter, Arial, sans-serif" font-size="13.5" fill="#334155">• Zero inter-finger self-collision</text>
+    <text x="38" y="366" font-family="Inter, Arial, sans-serif" font-size="13.5" fill="#334155">• Multi-axis in-hand reorientation</text>
+    <text x="38" y="390" font-family="Inter, Arial, sans-serif" font-size="13.5" fill="#334155">• Joint-impedance trajectory tracking</text>
+  </g>
+
+  <!-- Bottom summary bar -->
+  <rect x="64" y="618" width="1152" height="120" rx="14" fill="#0f172a"/>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif">
+    <text x="96" y="658" font-size="13" font-weight="700" letter-spacing="1.5" fill="#93c5fd">KEY ENGINEERING CONTRIBUTIONS · ICRA 2024 RGMC WINNING METHOD REPRODUCTION &amp; EXTENSION</text>
+    <text x="96" y="690" font-size="16" font-weight="600" fill="#f8fafc">16-DoF → 20-DoF Hand Port</text>
+    <text x="96" y="714" font-size="13.5" fill="#94a3b8">Full five-finger URDF/MJCF &amp; screw axes</text>
+
+    <line x1="440" y1="670" x2="440" y2="722" stroke="#334155" stroke-width="1.5"/>
+    <text x="472" y="690" font-size="16" font-weight="600" fill="#f8fafc">Analytical Space Jacobians</text>
+    <text x="472" y="714" font-size="13.5" fill="#94a3b8">Re-derived for rolling &amp; clearance gradients</text>
+
+    <line x1="836" y1="670" x2="836" y2="722" stroke="#334155" stroke-width="1.5"/>
+    <text x="868" y="690" font-size="16" font-weight="600" fill="#f8fafc">MuJoCo Simulation Testbed</text>
+    <text x="868" y="714" font-size="13.5" fill="#94a3b8">Validated coordinated multi-finger trajectories</text>
+  </g>
+</svg>

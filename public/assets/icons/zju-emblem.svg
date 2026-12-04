@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="56" fill="#003f88"/>
+  <circle cx="60" cy="60" r="50" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-opacity="0.9"/>
+  <circle cx="60" cy="60" r="39" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.55"/>
+  <!-- Stylized eagle / Qiushi wings -->
+  <path d="M32 54c10-2 19-7 28-16 9 9 18 14 28 16-8 4-16 6-24 6.5L60 72l-4-11.5C48 60 40 58 32 54z" fill="#ffffff"/>
+  <text x="60" y="31" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#ffffff">ZJU</text>
+  <text x="60" y="89" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#dbeafe">1897</text>
+</svg>

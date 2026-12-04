@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <rect x="6" y="6" width="108" height="108" rx="22" fill="#0f172a"/>
+  <rect x="11" y="11" width="98" height="98" rx="17" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-opacity="0.85"/>
+  <!-- Stylized feedback loop + robot node -->
+  <circle cx="38" cy="48" r="8" fill="#38bdf8"/>
+  <circle cx="82" cy="48" r="8" fill="#fb923c"/>
+  <path d="M46 45c8-8 20-8 28 0M74 51c-8 8-20 8-28 0" fill="none" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
+  <text x="60" y="84" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="800" letter-spacing="0.4" fill="#ffffff">CoreLab</text>
+  <text x="60" y="99" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="1.8" fill="#94a3b8">NUS</text>
+</svg>
