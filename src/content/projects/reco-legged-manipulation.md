@@ -138,6 +138,8 @@ Hybrid **RL + MPC** architectures assign rough-terrain locomotion to a learned p
 
 All controllers were evaluated in MuJoCo (2.5 ms physics step) on a deterministic 16 × 16 m uneven heightfield (±0.10 m elevation) across 50 diverse world-frame SE(3) trajectories under both nominal execution and an 80 N (8 N·s) lateral base impulse (100 runs per controller):
 
+<section class="table-scroll" aria-label="Simulation benchmark results" tabindex="0">
+
 | Controller                | Paradigm     | Position RMSE (m) ↓ | Orientation RMSE (°) ↓ | Progress (%) ↑ |    Success ↑ |     Falls ↓ |
 | ------------------------- | ------------ | ------------------: | ---------------------: | -------------: | -----------: | ----------: |
 | Ma et al.                 | RL + MPC     |       0.199 ± 0.114 |            32.7 ± 14.6 |           82.6 |     31 / 100 |     8 / 100 |
@@ -146,6 +148,8 @@ All controllers were evaluated in MuJoCo (2.5 ms physics step) on a deterministi
 | RoboDuet + Pure Pursuit   | Learning     |       0.679 ± 0.603 |            79.9 ± 29.0 |           65.7 |     42 / 100 |     9 / 100 |
 | Visual WBC + Pure Pursuit | Learning     |       1.454 ± 1.101 |            68.2 ± 30.1 |           25.0 |     23 / 100 |    38 / 100 |
 | **ReCo (Ours)**           | **RL + MPC** |   **0.135 ± 0.091** |        **23.8 ± 13.7** |       **94.0** | **75 / 100** | **3 / 100** |
+
+</section>
 
 - **2×2 Factorial Ablation:** Response shaping alone lowers position RMSE by **35.4%** (0.257 → 0.166 m), and adding closed-loop model identification reduces it by a further **18.7%** to **0.135 m** while achieving the lowest EE jerk and leg torque RMS.
 - **Repeatability Under Arm Motion:** Periodic 6-DoF arm motion increases forward-velocity residual RMS by only **0.0040 m/s** under the shaped policy versus **0.0210 m/s** without shaping — suppressing arm-induced disturbances without requiring an explicit wrench estimator.
