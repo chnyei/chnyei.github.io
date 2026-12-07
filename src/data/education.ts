@@ -4,7 +4,7 @@ import type { Award, EducationEntry, SkillGroup } from './types';
 
 export const education: EducationEntry[] = [
   {
-    period: 'Aug 2026–Aug 2027',
+    period: 'Aug 2026–Jan 2028',
     school: 'National University of Singapore',
     degree: 'M.Sc. in Robotics',
     brand: { src: logoFiles.nusFullColor, alt: 'National University of Singapore logo', shape: 'wide' },

@@ -29,7 +29,7 @@ export const cv = {
       entries: [
         {
           title: 'National University of Singapore (NUS)',
-          right: 'Aug 2026–Aug 2027',
+          right: 'Aug 2026–Jan 2028',
           sub: 'Master of Science in Robotics',
           subRight: 'Singapore',
         },
