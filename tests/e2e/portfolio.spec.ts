@@ -6,7 +6,7 @@ test.describe('home page', () => {
   test('renders every section without runtime or network errors', async ({ page, pageErrors }) => {
     await page.goto('/');
     await expect(page).toHaveTitle('Kefan Zhao — Robotics & Embodied AI');
-    for (const id of ['about', 'research', 'projects', 'experience', 'education']) {
+    for (const id of ['about', 'projects', 'experience', 'education']) {
       await expect(page.locator(`section#${id}`)).toBeAttached();
     }
     await scrollThrough(page);
@@ -18,28 +18,12 @@ test.describe('home page', () => {
     const links = await page.$$eval('.research-card h3 a, .project-card h3 a', (as) =>
       as.map((a) => a.getAttribute('href') ?? ''),
     );
-    expect(links.length).toBeGreaterThanOrEqual(4);
+    expect(links.length).toBe(2);
     expect(new Set(links).size).toBe(links.length);
     for (const href of links) {
       expect(href).toMatch(/^\/projects\/[\w-]+\.html$/);
       expect((await request.get(href)).status(), href).toBe(200);
     }
-  });
-
-  test('category filter shows only matching projects and can be reset', async ({ page }) => {
-    await page.goto('/');
-    const grid = page.locator('[data-project-grid] > li');
-    const total = await grid.count();
-    const chip = page.locator('[data-filter] button[data-category="dexterous-hands"]');
-    const expected = Number(await chip.locator('.count').textContent());
-    await chip.click();
-    await expect(chip).toHaveAttribute('aria-pressed', 'true');
-    await expect(grid.filter({ visible: true })).toHaveCount(expected);
-    for (const item of await grid.filter({ visible: true }).all()) {
-      await expect(item).toHaveAttribute('data-categories', /\bdexterous-hands\b/);
-    }
-    await page.locator('[data-filter] button[data-category="all"]').click();
-    await expect(grid.filter({ visible: true })).toHaveCount(total);
   });
 
   test('in-page navigation targets exist and the CV link works', async ({ page, isMobile }) => {

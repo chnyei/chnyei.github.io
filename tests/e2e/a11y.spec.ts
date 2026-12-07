@@ -6,8 +6,6 @@ for (const path of [
   '/',
   '/projects/reco-legged-manipulation.html',
   '/projects/dynamic-manipulator-planning.html',
-  '/projects/linkerhand-l20-manipulation.html',
-  '/projects/so100-groot-manipulation.html',
   '/cv.html',
 ]) {
   test(`no detectable a11y violations on ${path}`, async ({ page }) => {

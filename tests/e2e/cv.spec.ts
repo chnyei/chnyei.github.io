@@ -8,9 +8,10 @@ test('CV renders every entry and links back to the portfolio', async ({ page, pa
     ...cv.sections.map((s) => s.heading),
     'Technical Skills',
   ]);
-  // The published CV never carries the phone numbers from the private source.
+  // The published CV never carries phone numbers or the removed Automation line.
   await expect(page.locator('main')).not.toContainText('+65');
   await expect(page.locator('main')).not.toContainText('+86');
+  await expect(page.locator('.skills')).not.toContainText('Automation:');
   const entries = cv.sections.flatMap((section) => section.entries);
   await expect(page.locator('.entry-head strong')).toHaveText(entries.map((e) => e.title));
   await expect(page.getByRole('button', { name: 'Print / Save PDF' })).toBeVisible();

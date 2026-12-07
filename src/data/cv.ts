@@ -136,6 +136,5 @@ export const cv = {
       label: 'Simulation & Deployment',
       text: 'MuJoCo, Isaac Sim, Isaac Gym, Docker, Jetson Orin, ZeroMQ, RViz',
     },
-    { label: 'Automation', text: 'Siemens PLC S7-1200, PID Control, TIA Portal' },
   ],
 };

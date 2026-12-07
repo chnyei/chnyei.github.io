@@ -27,7 +27,6 @@ export const seo = {
 } as const;
 
 export const nav: Link[] = [
-  { label: 'Research', href: '#research' },
   { label: 'Projects', href: '#projects' },
   { label: 'Experience', href: '#experience' },
   { label: 'Education', href: '#education' },

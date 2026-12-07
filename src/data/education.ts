@@ -73,15 +73,13 @@ export const skills: SkillGroup[] = [
     ],
   },
   {
-    title: 'Hardware & Automation',
+    title: 'Robot Hardware',
     icon: 'arduino',
     items: [
       { label: 'Unitree Go2 + ARX5' },
       { label: 'Franka Research 3' },
       { label: 'LinkerHand L20' },
       { label: 'SO-100 Arm' },
-      { label: 'Siemens PLC S7-1200' },
-      { label: 'TIA Portal' },
     ],
   },
 ];
