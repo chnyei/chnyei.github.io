@@ -13,9 +13,9 @@ const linkedinLabel = person.linkedin?.replace(/^https?:\/\//, '');
 <BaseLayout title={cv.title}>
   <div class="actions">
     <a href="/">← Portfolio</a>
-    <button type="button" data-print>
-      Print / Save PDF
-    </button>
+    <a href="/assets/Kefan_Zhao_CV.pdf" download="Kefan_Zhao_CV.pdf">
+      Save PDF
+    </a>
   </div>
   <main class="page">
     <header>
@@ -52,8 +52,4 @@ const linkedinLabel = person.linkedin?.replace(/^https?:\/\//, '');
       ))}
     </div>
   </main>
-
-  <script>
-    document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
-  </script>
 </BaseLayout>

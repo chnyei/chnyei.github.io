@@ -60,7 +60,7 @@ export const cv = {
       heading: 'Research & Project Experience',
       entries: [
         {
-          title: 'Research Student · Control and Robotics Lab (CoreLab), NUS',
+          title: 'Research Student · CoreLab, NUS',
           right: 'Jul 2026–Present',
           sub: 'Legged Mobile Manipulation (Unitree Go2 + ARX5)',
           subRight: 'Advisor: Prof. Lin Zhao',

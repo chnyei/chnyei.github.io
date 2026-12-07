@@ -10,8 +10,9 @@ test-results/
 playwright-report/
 blob-report/
 
-# private documents (never publish phone numbers)
+# private documents (never publish phone numbers; public generated CV is explicitly allowed)
 *.pdf
+!public/assets/Kefan_Zhao_CV.pdf
 
 # environment / OS / editor
 .env

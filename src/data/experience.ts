@@ -6,7 +6,7 @@ export const experience: TimelineEntry[] = [
   {
     when: 'Jul 2026–Present',
     label: 'CURRENT RESEARCH · ICRA 2027 SUBMISSION',
-    title: 'Control and Robotics Lab (CoreLab), NUS',
+    title: 'CoreLab, NUS',
     logo: corelabLogo,
     url: 'https://arxiv.org/abs/2610.01612',
     text: 'Research Student advised by Prof. Lin Zhao: OCS2 whole-body MPC migration, PPO RL training & baseline reproduction, and onboard Jetson Orin ROS 2/Docker deployment for Unitree Go2 + ARX X5 legged manipulation (ReCo).',
