@@ -60,10 +60,10 @@ export const hero: {
   ],
   /** Background film: an illustration of the research theme, labelled as such on the page. */
   film: {
-    src: '/assets/media/dynur/arm-studio.mp4',
-    poster: '/assets/media/dynur/arm-studio-poster.webp',
-    note: 'Illustration · whole-arm avoidance',
-    href: '/projects/dynamic-manipulator-planning.html',
+    src: '/assets/media/reco/reco-studio.mp4',
+    poster: '/assets/media/reco/reco-studio-poster.webp',
+    note: 'Illustration · legged manipulation',
+    href: '/projects/reco-legged-manipulation.html',
   },
 };
 
