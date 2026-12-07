@@ -26,9 +26,11 @@ import { iconUrl } from '@/lib/icons';
       </h1>
     </div>
     <div class="hero__copy">
-      <p class="hero__tagline rise" style="--i:2">
-        {hero.tagline}
-      </p>
+      {hero.tagline && (
+        <p class="hero__tagline rise" style="--i:2">
+          {hero.tagline}
+        </p>
+      )}
       <div class="hero__actions rise" style="--i:3">
         <a class="button button--primary" href="#projects">
           View projects

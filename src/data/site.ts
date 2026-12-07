@@ -41,11 +41,13 @@ export const profile = {
   ] satisfies (Link & { icon: IconName })[],
 };
 
-export const hero = {
+export const hero: {
+  eyebrow: string;
+  tagline?: string;
+  facts: { term: string; value: string; live?: boolean }[];
+  film: { src: string; poster: string; note: string; href: string };
+} = {
   eyebrow: 'Robotics · Legged Manipulation · Embodied AI',
-  /** One plain line under the name. */
-  tagline:
-    'I build whole-body control, motion planning, and learning systems for legged, dexterous, and arm robots.',
   /** Scannable facts instead of paragraphs. `live` marks the availability line. */
   facts: [
     { term: 'Now', value: 'M.Sc. Robotics at NUS · CoreLab & Advanced Robotics Centre' },
@@ -55,7 +57,7 @@ export const hero = {
     },
     { term: 'Based in', value: person.location },
     { term: 'Open to', value: 'Robotics, embodied AI, and control/RL research opportunities', live: true },
-  ] as { term: string; value: string; live?: boolean }[],
+  ],
   /** Background film: an illustration of the research theme, labelled as such on the page. */
   film: {
     src: '/assets/media/dynur/arm-studio.mp4',
